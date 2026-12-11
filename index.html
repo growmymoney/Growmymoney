@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grow My Money - Free SIP and Lump Sum Calculator</title>
+<meta name="description" content="Free SIP and lump sum calculators for Indian beginners. See how your money can grow over time.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #f4ecd8; --paper-dark: #e8dcc0; --ink: #2b2118; --green: #2f5d3a; --rust: #8b3a1e; --line: #b9a77f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Lora', Georgia, serif; line-height: 1.6; }
+  header { text-align: center; padding: 28px 16px 12px; border-bottom: 4px double var(--ink); }
+  .masthead { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 40px; letter-spacing: 1px; margin: 0; }
+  .tagline { font-style: italic; font-size: 14px; margin: 4px 0 0; color: var(--rust); }
+  nav { display: flex; justify-content: center; gap: 18px; padding: 10px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  nav a { color: var(--ink); text-decoration: none; font-size: 14px; text-transform: uppercase; letter-spacing: 2px; }
+  nav a:hover { color: var(--green); }
+  .hero { text-align: center; padding: 48px 20px 32px; max-width: 700px; margin: 0 auto; }
+  .hero h2 { font-family: 'Playfair Display', serif; font-size: 34px; margin: 0 0 12px; }
+  .hero p { font-size: 17px; }
+  .btn { display: inline-block; background: var(--green); color: var(--paper); padding: 12px 26px; border: 2px solid var(--ink); font-family: 'Playfair Display', serif; font-size: 16px; text-decoration: none; cursor: pointer; }
+  .btn:hover { background: var(--ink); }
+  section { max-width: 760px; margin: 0 auto; padding: 32px 20px; }
+  section h3 { font-family: 'Playfair Display', serif; font-size: 28px; border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
+  .card { background: var(--paper-dark); border: 2px solid var(--ink); padding: 22px; box-shadow: 6px 6px 0 var(--ink); }
+  label { display: block; margin: 14px 0 4px; font-size: 14px; font-weight: 600; }
+  input { width: 100%; padding: 10px; font-family: 'Lora', serif; font-size: 16px; background: var(--paper); border: 1px solid var(--ink); }
+  .result { display: none; margin-top: 20px; padding: 16px; background: var(--paper); border: 1px dashed var(--ink); }
+  .result p { margin: 6px 0; }
+  .big { font-family: 'Playfair Display', serif; font-size: 30px; color: var(--green); font-weight: 900; }
+  .note { font-size: 13px; font-style: italic; color: var(--rust); margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 class="masthead">The Grow My Money Gazette</h1>
+  <p class="tagline">Plain money maths for everyday Indians</p>
+</header>
+
+<nav>
+  <a href="#sip">SIP Calculator</a>
+  <a href="#lumpsum">Lump Sum</a>
+  <a href="#learn">Learn</a>
+</nav>
+
+<div class="hero">
+  <h2>Small sums, saved steadily, become large fortunes.</h2>
+  <p>Find out what a little money each month could become over the years. Free, simple, and no sign up needed.</p>
+  <a class="btn" href="#sip">Try the Calculator</a>
+</div>
+
+<section id="sip">
+  <h3>SIP Calculator</h3>
+  <div class="card">
+    <label>Monthly investment (₹)</label>
+    <input type="number" id="sipMonthly" value="1000">
+    <label>Expected yearly return (%)</label>
+    <input type="number" id="sipRate" value="12">
+    <label>Number of years</label>
+    <input type="number" id="sipYears" value="10">
+    <p style="margin-top:18px"><span class="btn" onclick="calcSip()">Calculate</span></p>
+    <div class="result" id="sipResult">
+      <p>You invest: <b id="sipInvested"></b></p>
+      <p>Wealth gained: <b id="sipGain"></b></p>
+      <p>Total value:</p>
+      <p class="big" id="sipTotal"></p>
+    </div>
+    <p class="note">Returns are only an estimate. Real markets go up and down.</p>
+  </div>
+</section>
+<section id="lumpsum">
+  <h3>Lump Sum Calculator</h3>
+  <div class="card">
+    <label>One-time investment (₹)</label>
+    <input type="number" id="lsAmount" value="50000">
+    <label>Expected yearly return (%)</label>
+    <input type="number" id="lsRate" value="12">
+    <label>Number of years</label>
+    <input type="number" id="lsYears" value="10">
+    <p style="margin-top:18px"><span class="btn" onclick="calcLump()">Calculate</span></p>
+    <div class="result" id="lsResult">
+      <p>You invest: <b id="lsInvested"></b></p>
+      <p>Wealth gained: <b id="lsGain"></b></p>
+      <p>Total value:</p>
+      <p class="big" id="lsTotal"></p>
+    </div>
+    <p class="note">Returns are only an estimate. Real markets go up and down.</p>
+  </div>
+</section>
+
+<section id="learn">
+  <h3>Learn the Basics</h3>
+  <div class="card">
+    <p><b>What is a SIP?</b> A Systematic Investment Plan lets you invest a fixed amount every month, often in a mutual fund, instead of one big sum.</p>
+    <p><b>Why start early?</b> Compounding means your gains earn gains too. The longer money stays invested, the faster it snowballs.</p>
+    <p><b>SIP or lump sum?</b> A SIP spreads your buying across many months, which smooths out market ups and downs. A lump sum puts everything to work at once.</p>
+    <p><b>Is the return guaranteed?</b> No. Market investments can fall as well as rise, and the percentage you type in is only an assumption.</p>
+  </div>
+</section>
+
+<footer style="text-align:center; padding:28px 16px; border-top:4px double var(--ink); margin-top:20px; font-size:13px;">
+  <p>The Grow My Money Gazette</p>
+  <p class="note">For education only. This is not investment advice. Please speak to a SEBI registered advisor before investing.</p>
+</footer>
+
+<script>
+function fmt(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+
+function calcSip() {
+  var P = parseFloat(document.getElementById('sipMonthly').value);
+  var annual = parseFloat(document.getElementById('sipRate').value);
+  var years = parseFloat(document.getElementById('sipYears').value);
+  if (!(P > 0) || !(years > 0) || isNaN(annual)) { alert('Please enter valid numbers.'); return; }
+  var i = annual / 100 / 12;
+  var n = years * 12;
+  var total = (i === 0) ? P * n : P * ((Math.pow(1 + i, n) - 1) / i) * (1 + i);
+  var invested = P * n;
+  document.getElementById('sipInvested').innerText = fmt(invested);
+  document.getElementById('sipGain').innerText = fmt(total - invested);
+  document.getElementById('sipTotal').innerText = fmt(total);
+  document.getElementById('sipResult').style.display = 'block';
+}
+
+function calcLump() {
+  var A = parseFloat(document.getElementById('lsAmount').value);
+  var annual = parseFloat(document.getElementById('lsRate').value);
+  var years = parseFloat(document.getElementById('lsYears').value);
+  if (!(A > 0) || !(years > 0) || isNaN(annual)) { alert('Please enter valid numbers.'); return; }
+  var total = A * Math.pow(1 + annual / 100, years);
+  document.getElementById('lsInvested').innerText = fmt(A);
+  document.getElementById('lsGain').innerText = fmt(total - A);
+  document.getElementById('lsTotal').innerText = fmt(total);
+  document.getElementById('lsResult').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
